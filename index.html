@@ -55,7 +55,7 @@ h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-.5px;line-height:1.1;
 .tag{margin:2px 0 0;font-size:9.5px;letter-spacing:.16em;color:var(--ink-3);font-weight:700;}
 .top-btns{display:flex;gap:8px;align-items:center;}
 .icon-btn{
-  width:38px;height:38px;border-radius:50%;border:0;font-size:16px;line-height:1;
+  width:44px;height:44px;border-radius:50%;border:0;font-size:17px;line-height:1;
   background:rgba(255,255,255,.82);color:var(--ink-2);
   box-shadow:0 4px 12px rgba(190,140,170,.18), inset 0 1px 0 #fff;
   display:grid;place-items:center;padding:0;transition:transform .12s ease;
@@ -75,11 +75,13 @@ h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-.5px;line-height:1.1;
   72%{transform:translate(2px,2px) rotate(.35deg);}
   100%{transform:translate(0,0) rotate(0deg);}
 }
+/* the toast lives at the top of the stage, under the top bar: the charms
+   always settle at the bottom of the case, so a bottom toast covered them */
 .toast{
-  position:absolute;left:50%;bottom:46px;transform:translate(-50%,12px);
-  background:rgba(74,54,70,.86);color:#fff;font-size:12.5px;font-weight:700;
-  padding:8px 15px;border-radius:999px;opacity:0;transition:opacity .22s, transform .22s;
-  pointer-events:none;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis;
+  position:absolute;left:50%;top:2px;transform:translate(-50%,-10px);z-index:6;
+  background:rgba(74,54,70,.9);color:#fff;font-size:12.5px;font-weight:700;
+  padding:8px 15px;border-radius:18px;opacity:0;transition:opacity .22s, transform .22s;
+  pointer-events:none;white-space:normal;text-align:center;line-height:1.34;max-width:88%;
   box-shadow:0 6px 18px rgba(90,50,80,.25);
 }
 .toast.on{opacity:1;transform:translate(-50%,0);}
@@ -110,8 +112,10 @@ h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-.5px;line-height:1.1;
   font-size:11px;font-weight:800;letter-spacing:-.1px;color:#3f7d69;
   background:rgba(224,246,236,.94);padding:5px 14px;border-radius:999px;
   box-shadow:0 2px 9px rgba(120,180,160,.2), inset 0 1px 0 rgba(255,255,255,.9);
-  pointer-events:none;white-space:nowrap;
+  pointer-events:none;white-space:nowrap;transition:opacity .18s ease;
 }
+/* a toast takes the label's place for a moment instead of stacking on it */
+#stage.toasting .stage-label{opacity:0;}
 #quickRow{display:flex;width:100%;max-width:560px;margin:0 auto;justify-content:center;gap:7px;padding:2px 12px 8px;flex:0 0 auto;
   max-height:64px;overflow:hidden;
   transition:max-height .34s cubic-bezier(.34,.84,.3,1),opacity .22s ease,padding .34s ease;}
@@ -147,9 +151,10 @@ h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-.5px;line-height:1.1;
 #menuBar{flex:0 0 auto;display:flex;justify-content:center;width:100%;max-width:560px;margin:0 auto;padding:0 12px 4px;}
 #menuBar.hide{display:none;}
 .menu-toggle{
-  border:0;border-radius:999px;font:inherit;font-size:11px;font-weight:800;letter-spacing:-.2px;
-  color:#ab8da4;background:rgba(255,255,255,.7);padding:5px 14px 6px;
-  display:inline-flex;align-items:center;gap:5px;
+  border:0;border-radius:999px;font:inherit;font-size:11.5px;font-weight:800;letter-spacing:-.2px;
+  color:#ab8da4;background:rgba(255,255,255,.7);padding:0 18px;
+  min-height:44px;min-width:44px;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
   box-shadow:0 2px 8px rgba(190,140,170,.13), inset 0 1px 0 #fff;
   transition:transform .12s ease;
 }
@@ -185,9 +190,17 @@ h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-.5px;line-height:1.1;
 #actionBar .btn{padding:13px 16px;border-radius:20px;}
 #shakeBtn{flex:1 1 auto;}
 #motionBtn{flex:0 0 auto;font-size:13.5px;background:rgba(255,255,255,.72);}
+/* the charm menu always opens in the same spot at the top of the stage — the
+   charms pile up at the bottom, so a bar that followed the charm sat on top of
+   its neighbours instead */
 .part-acts{
-  position:absolute;left:0;top:0;z-index:4;display:flex;gap:6px;align-items:center;
-  animation:popIn .16s ease-out;will-change:left,top;
+  position:absolute;left:50%;top:34px;transform:translateX(-50%);z-index:5;
+  display:flex;gap:6px;align-items:center;
+  animation:popInDock .16s ease-out;
+}
+@keyframes popInDock{
+  from{opacity:0;transform:translate(-50%,6px) scale(.94);}
+  to{opacity:1;transform:translate(-50%,0) scale(1);}
 }
 .part-act{
   border:0;border-radius:999px;font:inherit;font-size:12.5px;font-weight:800;padding:9px 13px;
@@ -320,6 +333,24 @@ h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-.5px;line-height:1.1;
   padding:2px 2px 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none;
 }
 .chips::-webkit-scrollbar{display:none;}
+
+/* ---------- ↔ 가로로 더 있다는 표시 (가장자리 페이드 + 화살표) ---------- */
+.scwrap{position:relative;}
+.scwrap::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:38px;pointer-events:none;
+  border-radius:0 16px 16px 0;opacity:0;transition:opacity .18s ease;
+  background:linear-gradient(90deg,rgba(255,250,253,0),rgba(255,250,253,.97));
+}
+.scwrap.more::after{opacity:1;}
+.scwrap .scmore{
+  position:absolute;right:1px;top:50%;width:22px;height:22px;margin-top:-11px;
+  display:grid;place-items:center;border-radius:50%;pointer-events:none;
+  font-size:13px;font-weight:900;line-height:1;color:#cf8fb0;
+  background:rgba(255,255,255,.95);
+  box-shadow:0 2px 7px rgba(190,140,170,.22),inset 0 0 0 1px rgba(255,220,235,.9);
+  opacity:0;transform:scale(.82);transition:opacity .18s ease,transform .18s ease;
+}
+.scwrap.more .scmore{opacity:1;transform:scale(1);}
 .chip{
   flex:0 0 auto;width:48px;height:54px;border-radius:15px;padding:0;
   border:1.5px solid rgba(255,255,255,.95);background:rgba(255,255,255,.7);
@@ -498,6 +529,25 @@ input[type=range]::-webkit-slider-thumb{
   #shot.mock #shotName{padding:9px 12px;}
   #shot.mock .sheet-actions{margin-top:9px;}
 }
+/* 📸 360×640: 다운로드·사진에 저장 버튼이 스크롤 없이 보이도록 시트를 접어요 */
+@media (max-height:700px){
+  #shot .sheet-card{padding-top:9px;}
+  #shot .sheet-head{margin-bottom:4px;}
+  #shot .sheet-head b{font-size:14.5px;}
+  #shot .seg{margin:0 0 6px;padding:3px;}
+  #shot .seg button{padding:7px 3px;font-size:11px;letter-spacing:-.4px;}
+  #shot #mockBar{gap:5px;margin-bottom:6px;}
+  #shot #shotBgBar{margin:0 0 5px;}
+  #shot .prev-wrap{padding:6px;border-radius:16px;}
+  #shotImg{width:min(200px,54vw);}
+  #shot.mock #shotImg{width:min(206px,50vw);}
+  #shotVideo{width:min(190px,45vw);}
+  #shot #shotNameRow{margin:0 0 3px;}
+  #shot #shotName{padding:8px 11px;}
+  #shot .notice{font-size:10px;line-height:1.35;}
+  #shot .sheet-actions{margin-top:8px;}
+  #shot .sheet-actions .btn{padding:11px 12px;}
+}
 .mini .chip.brush-wide{min-width:66px;}
 
 /* ---------- 🖼️ 케이스 배경 · 🔑 키링 고리 ---------- */
@@ -555,6 +605,22 @@ input[type=range]::-webkit-slider-thumb{
   display:grid;place-items:center;box-shadow:0 2px 6px rgba(150,110,140,.22);
 }
 .slot-del:active{transform:scale(.9);}
+.slot-ren{
+  position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;border:0;padding:0;
+  background:rgba(255,255,255,.92);color:#a98fbe;font-size:10px;line-height:1;
+  display:grid;place-items:center;box-shadow:0 2px 6px rgba(150,110,140,.22);
+}
+.slot-ren:active{transform:scale(.9);}
+/* 16px keeps iOS Safari from zooming in when the name field gets focus */
+.slot-rename{
+  width:100%;border:1.5px solid #ffb6d3;border-radius:9px;background:#fff;
+  padding:2px 3px;font:inherit;font-size:16px;font-weight:800;color:#6d5570;text-align:center;
+  -webkit-appearance:none;appearance:none;
+}
+.slot-rename:focus{outline:none;box-shadow:0 0 0 3px rgba(255,158,196,.18);}
+@media (hover:hover) and (pointer:fine) and (min-width:700px){
+  .slot-rename{font-size:13px;}
+}
 #slotEmpty{text-align:center;padding:16px 4px 10px;}
 
 /* ---------- 📸 인증샷 이름 ---------- */
@@ -572,8 +638,8 @@ input[type=range]::-webkit-slider-thumb{
 }
 @media (max-width:379px){
   h1{font-size:17px;}
-  .top-btns{gap:6px;}
-  .icon-btn{width:35px;height:35px;font-size:15px;}
+  .top-btns{gap:4px;}
+  .icon-btn{width:44px;height:44px;font-size:16px;}
 }
 @media (prefers-reduced-motion: reduce){
   #stage.wob #cv{animation:none;}
@@ -3359,6 +3425,8 @@ input[type=range]::-webkit-slider-thumb{
       ph: opts.ph || null, ph0: rand(0, TAU),
       txt: opts.txt || '', sty: opts.sty || ''
     };
+    var fp = partFootprint(p);
+    p.hw = fp.hw; p.hh = fp.hh;
     if (typeof opts.x === 'number' && typeof opts.y === 'number') {
       p.x = opts.x;
       p.y = opts.y;
@@ -3409,13 +3477,55 @@ input[type=range]::-webkit-slider-thumb{
   var grav = { x: 0, y: 1 };
   var hitCalls = 0;
 
+  /* a part's physics radius is only a stand-in for its outline: a square bead
+     or a letter pill reaches further than its circle, so the wall has to know
+     how far the real silhouette goes — otherwise the case border cuts it */
+  var wordFitCv = null;
+  function wordHalfWidth(txt) {
+    if (!wordFitCv) wordFitCv = document.createElement('canvas');
+    var g = wordFitCv.getContext('2d');
+    var fs = 62, maxW = 208, s = String(txt || '');
+    g.font = '900 ' + fs + 'px ' + FONT_STACK;
+    var tw = g.measureText(s).width || 44;
+    if (tw + 58 > maxW) {
+      fs = Math.max(24, Math.floor(fs * (maxW - 58) / tw));
+      g.font = '900 ' + fs + 'px ' + FONT_STACK;
+      tw = g.measureText(s).width;
+    }
+    return Math.min(maxW, Math.round(tw) + 58) / 2;
+  }
+  function partFootprint(o) {
+    var r = o.r, bs, half;
+    if (o.kind === 'letter') {
+      bs = BEAD_BY_ID[o.sty] || BEAD_STYLES[0];
+      half = ((bs.box || 108) / 2) * (r / bs.art);
+      return { hw: half, hh: half };
+    }
+    if (o.kind === 'word') {
+      return { hw: (wordHalfWidth(o.txt) / WORD_ART) * r, hh: (48 / WORD_ART) * r };
+    }
+    /* round charms and photo cut-outs read as a disc a touch wider than the
+       circle the physics keeps its distance with */
+    half = r * 1.1;
+    return { hw: half, hh: half };
+  }
+  /* how far the outline reaches from the centre, along a direction (the wall
+     normal nx,ny) — a rotated square reaches furthest at its corner */
+  function partSupport(p, nx, ny) {
+    var hw = p.hw || p.r, hh = p.hh || p.r;
+    if (hw === hh) return hw;
+    var c = Math.cos(p.rot) * nx + Math.sin(p.rot) * ny;
+    return Math.abs(c) * hw + Math.sqrt(Math.max(0, 1 - c * c)) * hh;
+  }
+
   function wallCollide(p) {
-    var it, d, gr, push, vn, tx, ty, vt;
+    var it, d, gr, push, vn, tx, ty, vt, sup;
     for (it = 0; it < 2; it++) {
       d = normSdf(p.x, p.y);
-      if (d <= -p.r) break;
       gr = gradAt(p.x, p.y);
-      push = d + p.r;
+      sup = partSupport(p, gr.x, gr.y);
+      if (d <= -sup) break;
+      push = d + sup;
       p.x -= gr.x * push;
       p.y -= gr.y * push;
       vn = p.vx * gr.x + p.vy * gr.y;
@@ -4457,8 +4567,12 @@ input[type=range]::-webkit-slider-thumb{
     if (!toastEl) return;
     toastEl.textContent = msg;
     toastEl.classList.add('on');
+    if (stageNode) stageNode.classList.add('toasting');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 1900);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove('on');
+      if (stageNode) stageNode.classList.remove('toasting');
+    }, 1900);
   }
   function bumpCounter() {
     shakeCount++;
@@ -4559,7 +4673,10 @@ input[type=range]::-webkit-slider-thumb{
     if (hitDeco) { selectedPart = null; syncPartSel(); }
     if (hitDeco) {
       if (Deco.del) { decoRemove(hitDeco); return; }
-      Deco.drag = { it: hitDeco, ou: hitDeco.u - n.x, ov: hitDeco.v - n.y, pushed: false };
+      Deco.drag = {
+        it: hitDeco, ou: hitDeco.u - n.x, ov: hitDeco.v - n.y,
+        u0: n.x, v0: n.y, moved: 0, pushed: false
+      };
       try { if (canvasEl.setPointerCapture) canvasEl.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
       return;
     }
@@ -4604,9 +4721,12 @@ input[type=range]::-webkit-slider-thumb{
     if (Deco.drag) {
       var nd = toNorm(e.clientX, e.clientY);
       var it = Deco.drag.it;
+      var mv = Math.abs(nd.x - Deco.drag.u0) + Math.abs(nd.y - Deco.drag.v0);
+      if (mv > Deco.drag.moved) Deco.drag.moved = mv;
       var du = nd.x + Deco.drag.ou, dv = nd.y + Deco.drag.ov;
-      if (normSdf(du, dv) > 0.01) {
-        var dp = decoPull(du, dv, 0.01);
+      var dm = decoFitMargin(it);
+      if (normSdf(du, dv) > dm) {
+        var dp = decoPull(du, dv, dm);
         du = dp.u; dv = dp.v;
       }
       if (!Deco.drag.pushed) { decoPushUndo(); Deco.drag.pushed = true; }
@@ -4619,11 +4739,12 @@ input[type=range]::-webkit-slider-thumb{
     var p = drag.part;
     var nx = n.x + drag.ox, ny = n.y + drag.oy;
     var d = normSdf(nx, ny);
-    if (d > -p.r * 0.35) {
-      var gr = gradAt(nx, ny);
-      var push = d + p.r * 0.35;
-      nx -= gr.x * push;
-      ny -= gr.y * push;
+    var dgr = gradAt(nx, ny);
+    var lim = partSupport(p, dgr.x, dgr.y) * 0.55;
+    if (d > -lim) {
+      var push = d + lim;
+      nx -= dgr.x * push;
+      ny -= dgr.y * push;
     }
     drag.moved += Math.abs(nx - p.x) + Math.abs(ny - p.y);
     if (drag.moved > 0.012) pressCancel();
@@ -4637,8 +4758,12 @@ input[type=range]::-webkit-slider-thumb{
   function onUp() {
     pressCancel();
     if (Deco.drag) {
-      if (Deco.drag.pushed) touchState();
+      var dd = Deco.drag;
+      if (dd.pushed) touchState();
       Deco.drag = null;
+      /* 붙이기 mode stays on: a tap on a spot that already wears a charm still
+         sticks a new one there, so the chip keeps working until it's deselected */
+      if (dd.moved < 0.016 && Deco.place && !Deco.del) decoPlaceAt(dd.u0, dd.v0);
       return;
     }
     if (!drag.on) return;
@@ -6332,15 +6457,19 @@ input[type=range]::-webkit-slider-thumb{
     return { u: u, v: v };
   }
 
+  /* a charm is glued flat on the front of the case, so the whole charm — not
+     just its centre — has to sit on the acrylic. This is the inset used when a
+     charm is placed, dragged or refitted. */
+  function decoFitMargin(t) { return -(t.s || 0.24) * 0.46; }
+
   function decoPlaceAt(u, v) {
-    var t = DECO_BY_ID[Deco.place];
+    var t = DECO_BY_ID[Deco.place], m, p;
     if (!t) return;
     if (Deco.items.length >= DECO_MAX) { toast('데코가 너무 많아요!'); return; }
-    if (normSdf(u, v) > 0.02) {
-      var p = decoPull(u, v, -0.004);
-      u = p.u; v = p.v;
-    }
-    if (normSdf(u, v) > 0.04) { toast('케이스 위에 붙여 주세요 🎀'); return; }
+    m = decoFitMargin(t);
+    p = decoPull(u, v, m);
+    u = p.u; v = p.v;
+    if (normSdf(u, v) > m + 0.012) { toast('케이스 안쪽에 붙여 주세요 🎀'); return; }
     decoPushUndo();
     Deco.items.push({ id: Deco.uid++, k: t.id, u: u, v: v, s: t.s, r: rand(-0.2, 0.2) });
     Sound.unlock();
@@ -6387,7 +6516,7 @@ input[type=range]::-webkit-slider-thumb{
     var hint = $('#decoHint');
     if (!hint) return;
     if (Deco.del) hint.innerHTML = '떼고 싶은 데코를 <b>톡</b> 눌러 주세요';
-    else if (Deco.place) hint.innerHTML = '케이스 위를 톡 누르면 <b>' + DECO_BY_ID[Deco.place].name + '</b>' + josa(DECO_BY_ID[Deco.place].name, '이', '가') + ' 붙어요 · 끄려면 같은 데코를 한 번 더';
+    else if (Deco.place) hint.innerHTML = '케이스 위를 톡 누르면 <b>' + DECO_BY_ID[Deco.place].name + '</b>' + josa(DECO_BY_ID[Deco.place].name, '이', '가') + ' 붙어요 · 여러 곳을 톡톡, 끄려면 같은 데코를 한 번 더';
     else hint.innerHTML = decoHintBase;
   }
 
@@ -6401,7 +6530,7 @@ input[type=range]::-webkit-slider-thumb{
       Sound.pop(true);
     }
     syncDecoUI();
-    if (Deco.place) toast(DECO_BY_ID[id].name + ' 골랐어! 케이스 위를 톡 눌러 붙여 🎀');
+    if (Deco.place) toast(DECO_BY_ID[id].name + ' 골랐어! 케이스 위를 톡톡 눌러 여러 개 붙여 🎀');
     else toast('데코 붙이기 끝!');
   }
 
@@ -6416,11 +6545,12 @@ input[type=range]::-webkit-slider-thumb{
 
   /* keep the charms sitting on the case when the case shape changes */
   function decoRefit() {
-    var i, it, p;
+    var i, it, p, m;
     for (i = 0; i < Deco.items.length; i++) {
       it = Deco.items[i];
-      if (normSdf(it.u, it.v) > -0.01) {
-        p = decoPull(it.u, it.v, -0.01);
+      m = decoFitMargin(it);
+      if (normSdf(it.u, it.v) > m) {
+        p = decoPull(it.u, it.v, m);
         it.u = p.u;
         it.v = p.v;
       }
@@ -6598,6 +6728,47 @@ input[type=range]::-webkit-slider-thumb{
     toast('서랍에서 지웠어요');
   }
 
+  /* ✏️ 저장한 쉐이커의 이름을 그 자리에서 바꿔요 */
+  function renameSlot(id, name) {
+    name = String(name || '').replace(/\s+/g, ' ').trim().slice(0, 16);
+    var list = readSlots(), i, slot = null;
+    for (i = 0; i < list.length; i++) { if (list[i].id === id) slot = list[i]; }
+    if (!slot) { renderSlotGrid(list); return; }
+    if (!name || name === slot.name) { renderSlotGrid(list); return; }
+    slot.name = name;
+    if (!writeSlots(list)) { renderSlotGrid(readSlots()); return; }
+    renderSlotGrid(list);
+    toast('「' + name + '」 이름으로 바꿨어요');
+  }
+
+  function startSlotRename(card, nameEl, slot) {
+    if (!card || !nameEl || card.querySelector('.slot-rename')) return;
+    var inp = document.createElement('input');
+    inp.className = 'slot-rename';
+    inp.type = 'text';
+    inp.maxLength = 16;
+    inp.value = slot.name;
+    inp.autocomplete = 'off';
+    inp.setAttribute('aria-label', '쉐이커 이름 바꾸기');
+    card.replaceChild(inp, nameEl);
+    var done = false;
+    var finish = function (commit) {
+      if (done) return;
+      done = true;
+      if (commit) renameSlot(slot.id, inp.value);
+      else { try { inp.blur(); } catch (e) { /* ignore */ } renderSlotGrid(readSlots()); }
+    };
+    inp.addEventListener('keydown', function (ev) {
+      ev.stopPropagation();
+      if (ev.key === 'Enter') { ev.preventDefault(); finish(true); }
+      else if (ev.key === 'Escape') { ev.preventDefault(); finish(false); }
+    });
+    inp.addEventListener('click', function (ev) { ev.stopPropagation(); });
+    inp.addEventListener('pointerdown', function (ev) { ev.stopPropagation(); });
+    inp.addEventListener('blur', function () { finish(true); });
+    setTimeout(function () { try { inp.focus(); inp.select(); } catch (e) { /* ignore */ } }, 30);
+  }
+
   function renderSlotGrid(list) {
     if (!slotGridEl) return;
     list = list || readSlots();
@@ -6642,6 +6813,17 @@ input[type=range]::-webkit-slider-thumb{
         });
         wrap.appendChild(del);
 
+        var ren = document.createElement('button');
+        ren.className = 'slot-ren';
+        ren.type = 'button';
+        ren.setAttribute('aria-label', slot.name + ' 이름 바꾸기');
+        ren.textContent = '✏️';
+        ren.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          startSlotRename(card, nm, slot);
+        });
+        wrap.appendChild(ren);
+
         slotGridEl.appendChild(wrap);
       })(list[i]);
     }
@@ -6659,6 +6841,7 @@ input[type=range]::-webkit-slider-thumb{
     drawerEl.hidden = false;
     requestAnimationFrame(function () { drawerEl.classList.add('on'); });
     paintDrawerPreview();
+    setTimeout(updateScrollCues, 260);
     Sound.pop(true);
   }
 
@@ -7378,7 +7561,7 @@ input[type=range]::-webkit-slider-thumb{
     var rz;
     window.addEventListener('resize', function () {
       clearTimeout(rz);
-      rz = setTimeout(function () { layout(); }, 120);
+      rz = setTimeout(function () { layout(); updateScrollCues(); }, 120);
     });
     if (window.ResizeObserver) {
       try {
@@ -7572,19 +7755,6 @@ input[type=range]::-webkit-slider-thumb{
     if (box) box.hidden = !on;
     if (del) del.hidden = !on;
     if (sv) sv.hidden = !(on && partIsSavable(selectedPart));
-    if (on) placePartActs();
-  }
-
-  /* the little menu pops up right above the charm it belongs to */
-  function placePartActs() {
-    var box = $('#partActs');
-    if (!box || box.hidden || !selectedPart || !stageEl) return;
-    var rect = stageEl.getBoundingClientRect();
-    var x = VIEW.cx + selectedPart.x * VIEW.S;
-    var y = VIEW.cy + selectedPart.y * VIEW.S - selectedPart.r * VIEW.S - 14;
-    var bw = box.offsetWidth, bh = box.offsetHeight;
-    box.style.left = Math.round(clamp(x - bw / 2, 6, Math.max(6, rect.width - bw - 6))) + 'px';
-    box.style.top = Math.round(clamp(y - bh, 6, Math.max(6, rect.height - bh - 6))) + 'px';
   }
 
   function saveSelectedPart() {
@@ -7615,6 +7785,7 @@ input[type=range]::-webkit-slider-thumb{
   /* ---------------- 🎲 랜덤 ---------------- */
   function randomizeShaker() {
     var rnd = Math.random, i, k;
+    var had = parts.length > 0 || Deco.items.length > 0;
     shapeKey = SHAPE_KEYS[Math.floor(rnd() * SHAPE_KEYS.length)];
     themeIdx = Math.floor(rnd() * THEMES.length);
     theme = THEMES[themeIdx];
@@ -7644,7 +7815,7 @@ input[type=range]::-webkit-slider-thumb{
     draw();
     Sound.unlock(); Sound.pop(true);
     touchState();
-    toast('🎲 랜덤으로 새로 꾸몄어!');
+    toast(had ? '🎲 랜덤으로 새로 꾸몄어! ↶ 실행취소로 되돌릴 수 있어요' : '🎲 랜덤으로 새로 꾸몄어!');
   }
 
   /* ---------------- 🎀 테마 프리셋 6종 ---------------- */
@@ -7717,10 +7888,11 @@ input[type=range]::-webkit-slider-thumb{
   /* charms are glued to the front of the case, so the whole charm — not just
      its centre — should sit on the acrylic */
   function fitDecoInside() {
-    var i, it, p;
+    var i, it, p, m;
     for (i = 0; i < Deco.items.length; i++) {
       it = Deco.items[i];
-      p = decoPull(it.u, it.v, -it.s * 0.48);
+      m = decoFitMargin(it);
+      p = decoPull(it.u, it.v, m);
       it.u = p.u; it.v = p.v;
     }
   }
@@ -7732,6 +7904,7 @@ input[type=range]::-webkit-slider-thumb{
 
   function applyPreset(P) {
     if (!P) return;
+    var had = parts.length > 0 || Deco.items.length > 0;
     if (SHAPES[P.shape] && P.shape !== shapeKey) dropBigMasks();
     shapeKey = SHAPES[P.shape] ? P.shape : 'capsule';
     if (P.acr) {
@@ -7772,7 +7945,7 @@ input[type=range]::-webkit-slider-thumb{
     draw();
     Sound.unlock(); Sound.pop(true);
     touchState();
-    toast(P.em + ' ' + P.name + ' 테마로 통째로 꾸몄어!');
+    toast(P.em + ' ' + P.name + ' 테마로 통째로 꾸몄어!' + (had ? ' ↶ 실행취소로 되돌릴 수 있어요' : ''));
   }
 
   function buildPresetChips() {
@@ -7938,7 +8111,16 @@ input[type=range]::-webkit-slider-thumb{
   }
 
   function vaultDelete(id) {
-    var list = readVault(), next = [], i;
+    var list = readVault(), i, item = null;
+    for (i = 0; i < list.length; i++) { if (list[i].id === id) item = list[i]; }
+    if (!item) return;
+    var label = vaultLabel(item);
+    var ok = true;
+    try {
+      ok = window.confirm('「' + label + '」' + josa(label, '을', '를') + ' 보관함에서 지울까요?');
+    } catch (e) { ok = true; }
+    if (!ok) return;
+    var next = [];
     for (i = 0; i < list.length; i++) { if (list[i].id !== id) next.push(list[i]); }
     if (!writeVault(next)) return;
     renderVault();
@@ -8741,7 +8923,7 @@ input[type=range]::-webkit-slider-thumb{
     g.restore();
 
     /* ---- the shaker, packed in its blister ---- */
-    var domeCx = 0, domeCy = 92, domeW = 404, domeH = 636;
+    var domeCx = 0, domeCy = 88, domeW = 408, domeH = 620;
     /* the printed insert card the shaker is sealed against */
     g.save();
     roundRectPath(g, domeCx - domeW / 2, domeCy - domeH / 2, domeW, domeH, domeW / 2);
@@ -8752,7 +8934,7 @@ input[type=range]::-webkit-slider-thumb{
     g.fillStyle = ig;
     g.fill();
     g.restore();
-    mockDrawShaker(g, domeCx, domeCy, mockCaseHForDome(domeW, domeH, 0.88), 0.012);
+    mockDrawShaker(g, domeCx, domeCy, mockCaseHForDome(domeW, domeH, 0.95), 0.012);
     mockBlisterDome(g, domeCx, domeCy, domeW, domeH, P);
 
     /* motifs scattered around the dome */
@@ -8775,9 +8957,21 @@ input[type=range]::-webkit-slider-thumb{
     g.fillStyle = hexA(P.ink, 0.45);
     g.font = mockFont(800, 19);
     g.fillText('P O C K E T   S H A K E R', W / 2, H - 62);
-    g.fillStyle = hexA(P.ink, 0.3);
-    g.font = mockFont(700, 17);
-    g.fillText(dateStamp(), W / 2, H - 34);
+    /* the date sits on a little white tag so it reads against the gingham */
+    var dstr = dateStamp();
+    g.font = mockFont(800, 18);
+    var dw = g.measureText(dstr).width + 46;
+    g.fillStyle = 'rgba(255,255,255,0.93)';
+    roundRectPath(g, W / 2 - dw / 2, H - 46, dw, 32, 16);
+    g.fill();
+    g.strokeStyle = hexA(P.ink, 0.10);
+    g.lineWidth = 1.5;
+    roundRectPath(g, W / 2 - dw / 2, H - 46, dw, 32, 16);
+    g.stroke();
+    g.fillStyle = hexA(P.ink, 0.74);
+    g.textBaseline = 'middle';
+    g.fillText(dstr, W / 2, H - 29);
+    g.textBaseline = 'alphabetic';
 
     /* a gentle vignette so the eye lands on the pack */
     var vg = g.createRadialGradient(W / 2, H * 0.46, W * 0.36, W / 2, H * 0.46, W * 0.95);
@@ -9026,8 +9220,8 @@ input[type=range]::-webkit-slider-thumb{
 
     /* scalloped plate, top left */
     g.save();
-    g.translate(112, 128);
-    var R = 162, n = 22, a;
+    g.translate(150, 165);
+    var R = 132, n = 22, a;
     g.fillStyle = vLin(g, 0, -R, 0, R, [[0, '#ffffff'], [0.6, hexMix(P.card1, '#ffffff', 0.62)], [1, hexMix(P.card2, '#ffffff', 0.46)]]);
     g.beginPath(); g.arc(0, 0, R, 0, TAU); g.fill();
     for (i = 0; i < n; i++) {
@@ -9041,9 +9235,9 @@ input[type=range]::-webkit-slider-thumb{
 
     /* pastel books, top right — tinted from the palette */
     var books = [
-      { x: 916, y: 116, w: 300, h: 62, rot: -0.10, c: hexMix(P.card2, '#ffffff', 0.55), p: '#fffdfb' },
-      { x: 922, y: 166, w: 310, h: 58, rot: -0.10, c: hexMix(P.card1, '#ffffff', 0.35), p: '#fffafc' },
-      { x: 918, y: 212, w: 292, h: 66, rot: -0.10, c: hexMix(P.accent, '#ffffff', 0.62), p: '#fffdfa', t: 'GROOVY DAYS' }
+      { x: 884, y: 126, w: 300, h: 62, rot: -0.10, c: hexMix(P.card2, '#ffffff', 0.55), p: '#fffdfb' },
+      { x: 890, y: 176, w: 310, h: 58, rot: -0.10, c: hexMix(P.card1, '#ffffff', 0.35), p: '#fffafc' },
+      { x: 886, y: 222, w: 292, h: 66, rot: -0.10, c: hexMix(P.accent, '#ffffff', 0.62), p: '#fffdfa', t: 'GROOVY DAYS' }
     ];
     for (i = 0; i < books.length; i++) {
       var bk = books[i];
@@ -9077,8 +9271,8 @@ input[type=range]::-webkit-slider-thumb{
 
     /* paperclipped polaroid, right */
     var drink = function (gg, cx, cy) { gg.save(); gg.translate(cx + 4, cy + 8); mockDrink(gg, 0, 0, 92, P); gg.restore(); };
-    mockPolaroid(g, 962, 552, 200, 246, 0.14, drink, P, '2% love');
-    mockPaperclip(g, 880, 430, 42, -0.25, P);
+    mockPolaroid(g, 950, 552, 190, 234, 0.12, drink, P, '2% love');
+    mockPaperclip(g, 866, 432, 42, -0.25, P);
 
     /* ---- the backing card ---- */
     var cardW = 716, cardH = 1012, cx = W * 0.50, cy = H * 0.492, tilt = -0.018;
@@ -9514,6 +9708,43 @@ input[type=range]::-webkit-slider-thumb{
     fx: { t: '🎵 효과', s: '오일·워터 모드 · 소리 테마' }
   };
 
+  /* ---------------- ↔ 가로 스크롤이 더 있다는 표시 ---------------- */
+  /* 네모·우유팩처럼 오른쪽에 남은 칩이 있어도 보이지 않아서, 잘린 칩 줄에는
+     가장자리 페이드와 › 화살표를 보여 줍니다. */
+  var SC_ROW_SEL = '#shapeChips,#patChips,#ringChips,#soundChips,#letterStyleChips,#swatches,#vaultStrip,#mockStyles,#shotBgSwatches';
+
+  function prepScrollCue(el) {
+    if (!el || el.__scReady || !el.parentNode) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'scwrap';
+    el.parentNode.insertBefore(wrap, el);
+    wrap.appendChild(el);
+    var cue = document.createElement('span');
+    cue.className = 'scmore';
+    cue.setAttribute('aria-hidden', 'true');
+    cue.textContent = '\u203A';
+    wrap.appendChild(cue);
+    el.__scReady = 1;
+    el.__scWrap = wrap;
+    el.addEventListener('scroll', function () { syncScrollCue(el); }, { passive: true });
+  }
+
+  function syncScrollCue(el) {
+    var wrap = el.__scWrap;
+    if (!wrap) return;
+    var more = (el.scrollWidth - el.clientWidth > 3) &&
+               (el.scrollLeft + el.clientWidth < el.scrollWidth - 3);
+    wrap.classList.toggle('more', more);
+  }
+
+  function updateScrollCues() {
+    var list = document.querySelectorAll(SC_ROW_SEL), i;
+    for (i = 0; i < list.length; i++) {
+      prepScrollCue(list[i]);
+      syncScrollCue(list[i]);
+    }
+  }
+
   function openMenu(name) {
     if (name === 'drawer') { openDrawer(); return; }
     var el = $('#menu');
@@ -9530,6 +9761,8 @@ input[type=range]::-webkit-slider-thumb{
     requestAnimationFrame(function () { el.classList.add('on'); });
     var card = el.querySelector('.sheet-card');
     if (card) card.scrollTop = 0;
+    requestAnimationFrame(updateScrollCues);
+    setTimeout(updateScrollCues, 260);
     Sound.unlock(); Sound.pop(false);
   }
 
@@ -9559,6 +9792,7 @@ input[type=range]::-webkit-slider-thumb{
     }
     var bar = $('#mockBar');
     if (bar) bar.hidden = shotMode !== 'product';
+    requestAnimationFrame(updateScrollCues);
     var bb = $('#shotBgBar');
     if (bb) bb.hidden = shotMode === 'product';
     var shEl = $('#shot');
@@ -9711,6 +9945,7 @@ input[type=range]::-webkit-slider-thumb{
     if (a) a.hidden = tab !== 'slots';
     if (b) b.hidden = tab !== 'vault';
     if (tab === 'vault') renderVault();
+    requestAnimationFrame(updateScrollCues);
   }
 
   function syncMuteUI() {
@@ -9898,6 +10133,7 @@ input[type=range]::-webkit-slider-thumb{
     restoreDeco(saved ? saved.deco : null);
     if (isOil()) seedFluid();
     buildUI();
+    updateScrollCues();
     syncCaseUI();
     draw();
     startLoop();
