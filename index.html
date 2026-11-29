@@ -6063,12 +6063,13 @@ input[type=range]::-webkit-slider-thumb{
     /* frame the acrylic case itself, so the picture looks the same on a phone
        and on a wide desktop window; the ring on top gets its own headroom */
     var fit = caseFit();
-    var caseW = VIEW.S * fit.w, caseH = VIEW.S * fit.h;
+    var bl = decoBleed();
+    var caseW = VIEW.S * (fit.w + bl.l + bl.r), caseH = VIEW.S * (fit.h + bl.t + bl.b);
     var s = Math.min((W - pad * 2) / caseW, (H - 400) / caseH);
     var cx0 = W / 2;
     var cy0 = (H - 380) / 2 + 36;
-    var dx = cx0 - (VIEW.cx + fit.uMid * VIEW.S) * s;
-    var dy = cy0 - (VIEW.cy + fit.vMid * VIEW.S) * s;
+    var dx = cx0 - (VIEW.cx + (fit.uMid + (bl.r - bl.l) / 2) * VIEW.S) * s;
+    var dy = cy0 - (VIEW.cy + (fit.vMid + (bl.b - bl.t) / 2) * VIEW.S) * s;
     var dw = caseW * s, dh = caseH * s;
 
     var shg = g.createRadialGradient(0, 0, 10, 0, 0, dw * 0.46);
@@ -6465,10 +6466,26 @@ input[type=range]::-webkit-slider-thumb{
     return { u: u, v: v };
   }
 
-  /* a charm is glued flat on the front of the case, so the whole charm — not
-     just its centre — has to sit on the acrylic. This is the inset used when a
-     charm is placed, dragged or refitted. */
-  function decoFitMargin(t) { return -(t.s || 0.24) * 0.46; }
+  /* real decoden is piped over the rim, so a charm may reach the border line
+     and hang a little over it — the centre is allowed out to just past the
+     outline (a small positive margin), never further into the empty stage.
+     This is the bound used when a charm is placed, dragged or refitted. */
+  function decoFitMargin(t) { return (t.s || 0.24) * 0.08; }
+
+  /* how far a charm that hangs over the rim reaches past the case box, side by
+     side, so a saved picture frames the charms too instead of cutting them */
+  function decoBleed() {
+    var box = caseBox(), i, it, h, l = 0, r = 0, t = 0, b = 0;
+    for (i = 0; i < Deco.items.length; i++) {
+      it = Deco.items[i];
+      h = (it.s || 0.24) * 0.5;
+      l = Math.max(l, box.u0 - (it.u - h));
+      r = Math.max(r, (it.u + h) - box.u1);
+      t = Math.max(t, box.v0 - (it.v - h));
+      b = Math.max(b, (it.v + h) - box.v1);
+    }
+    return { l: Math.max(0, l), r: Math.max(0, r), t: Math.max(0, t), b: Math.max(0, b) };
+  }
 
   function decoPlaceAt(u, v) {
     var t = DECO_BY_ID[Deco.place], m, p;
@@ -6612,11 +6629,12 @@ input[type=range]::-webkit-slider-thumb{
     g.fillStyle = bg;
     g.fillRect(0, 0, W, H);
     var fit = caseFit();
-    var caseW = VIEW.S * fit.w, caseH = VIEW.S * fit.h;
+    var bl = decoBleed();
+    var caseW = VIEW.S * (fit.w + bl.l + bl.r), caseH = VIEW.S * (fit.h + bl.t + bl.b);
     var s = Math.min(W / caseW, H / caseH) * 0.94;
     g.save();
-    g.translate(W / 2 - (VIEW.cx + fit.uMid * VIEW.S) * s,
-                H / 2 - (VIEW.cy + fit.vMid * VIEW.S) * s);
+    g.translate(W / 2 - (VIEW.cx + (fit.uMid + (bl.r - bl.l) / 2) * VIEW.S) * s,
+                H / 2 - (VIEW.cy + (fit.vMid + (bl.b - bl.t) / 2) * VIEW.S) * s);
     g.scale(s, s);
     g.drawImage(layerBack, 0, 0, VIEW.w, VIEW.h);
     g.drawImage(partsLayer, 0, 0, VIEW.w, VIEW.h);
