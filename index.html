@@ -6448,11 +6448,18 @@ input[type=range]::-webkit-slider-thumb{
 
   /* pull a point back onto the case outline */
   function decoPull(u, v, margin) {
-    var guard = 0, gr;
-    while (normSdf(u, v) > margin && guard < 40) {
+    var guard = 0, gr, mu, mv, len;
+    while (normSdf(u, v) > margin && guard < 160) {
       gr = gradAt(u, v);
-      u -= gr.x * 0.015;
-      v -= gr.y * 0.015;
+      mu = -gr.x * 0.018; mv = -gr.y * 0.018;
+      /* far out in a flat pocket of the distance field the gradient is zero;
+         walk towards the middle of the case instead of standing still */
+      if (mu * mu + mv * mv < 1e-7) {
+        len = Math.sqrt(u * u + v * v) || 1;
+        mu = -u / len * 0.02;
+        mv = -v / len * 0.02;
+      }
+      u += mu; v += mv;
       guard++;
     }
     return { u: u, v: v };
