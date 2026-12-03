@@ -395,3 +395,19 @@ button{font:inherit;color:inherit}
 }
 
 .foot .heart{display:inline-block;vertical-align:-1px;margin:0 1px}
+
+/* ---------- desktop decoration ---------- */
+.deco{display:none}
+@media (min-width:900px){
+  .deco{display:block;position:absolute;right:64px;top:330px;width:120px;text-align:center}
+  .deco-bubble{
+    display:inline-block;position:relative;
+    background:var(--white);border:2px solid var(--ink);
+    padding:6px 8px;line-height:0;
+  }
+  .deco-bubble::after{
+    content:"";position:absolute;left:8px;bottom:-10px;width:8px;height:8px;
+    background:var(--white);border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  }
+  .deco-star{display:block;margin-top:26px;font-family:var(--px);font-size:12px;color:var(--title)}
+}
