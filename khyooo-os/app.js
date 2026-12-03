@@ -210,35 +210,35 @@ const PLAYERS = [
   {
     nick: 'Doran', real: '최현준', id: 'Doran',
     bday: '2000.07.22', pos: '탑', posEn: 'TOP',
-    debut: '2019.07.20', debutNote: '2019 LCK 서머',
+    debut: '2019.07.20', debutNote: '2019 LCK 서머 데뷔',
     big: 'assets/doran_big.png', chip: 'assets/char_doran.png',
     cheer: 'FIGHTING!',
   },
   {
     nick: 'Kanavi', real: '서진혁', id: 'Kanavi',
     bday: '2000.11.02', pos: '정글', posEn: 'JGL',
-    debut: '2019.06.09', debutNote: '2019 LPL 서머',
+    debut: '2019.06.09', debutNote: '2019 LPL 서머 데뷔',
     big: 'assets/char_lilac.png', chip: 'assets/char_lilac.png',
     cheer: 'HI!',
   },
   {
     nick: 'ShowMaker', real: '허수', id: 'ShowMaker',
     bday: '2000.07.22', pos: '미드', posEn: 'MID',
-    debut: '2017.11.22', debutNote: '2017 케스파컵',
+    debut: '2017.11.22', debutNote: '2017 케스파컵 데뷔',
     big: 'assets/char_kitty.png', chip: 'assets/char_kitty.png',
     cheer: 'DKSSD',
   },
   {
     nick: 'Smash', real: '신금재', id: 'Smash',
     bday: '2006.07.20', pos: '원딜', posEn: 'BOT',
-    debut: '2025.01.24', debutNote: '2025 LCK컵 · 1군 데뷔',
+    debut: '2025.01.24', debutNote: '2025 LCK컵 1군 데뷔',
     big: 'assets/char_mocha.png', chip: 'assets/char_mocha.png',
     cheer: '♥ ♥ ♥',
   },
   {
     nick: 'Delight', real: '유환중', id: 'Delight',
     bday: '2002.09.12', pos: '서포터', posEn: 'SPT',
-    debut: '2020.12.22', debutNote: '2020 케스파컵',
+    debut: '2020.12.22', debutNote: '2020 케스파컵 데뷔',
     big: 'assets/char_panda.png', chip: 'assets/char_panda.png',
     cheer: 'MINT!',
   },
@@ -318,7 +318,7 @@ function fillCard(i) {
   $('#pcard-bday').textContent = p.bday;
   $('#pcard-pos2').textContent = p.pos + ' (' + p.posEn + ')';
   $('#pcard-debut').textContent = p.debut;
-  $('#pcard-foot').textContent = 'DPLUS KIA · ' + p.debutNote + ' 데뷔';
+  $('#pcard-foot').textContent = 'DPLUS KIA · ' + p.debutNote;
 }
 
 function openCard(i) {
