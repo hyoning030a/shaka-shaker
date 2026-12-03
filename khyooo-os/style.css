@@ -296,7 +296,7 @@ button{font:inherit;color:inherit}
 
 /* ---------- footer ---------- */
 .foot{
-  display:flex;justify-content:space-between;gap:10px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
   font-family:var(--px);font-size:6.5px;letter-spacing:.4px;color:#6EA5A4;
   padding:4px 2px 0;
 }
@@ -389,3 +389,5 @@ button{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
 }
+
+.foot .heart{display:inline-block;vertical-align:-1px;margin:0 1px}
