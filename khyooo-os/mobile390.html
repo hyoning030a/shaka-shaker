@@ -9,6 +9,9 @@
 </style>
 </head>
 <body>
-<iframe class="frame" id="f" src="./index.html?preview=390"></iframe>
+<iframe class="frame" id="f"></iframe>
+<script>
+  document.getElementById('f').src = './index.html?preview=' + Date.now();
+</script>
 </body>
 </html>
