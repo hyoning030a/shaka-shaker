@@ -189,7 +189,7 @@ function wakeAudio(fromGesture) {
 function ensureAudio() { return wakeAudio(true); }
 
 function blip(freq = 880, dur = 0.09, type = 'square', vol = 0.14) {
-  if (!ensureAudio() || !ac) return;
+  if (!ensureAudio() || !ac || !master) return;
   const t = ac.currentTime;
   const o = ac.createOscillator();
   const g = ac.createGain();
@@ -546,7 +546,7 @@ const stepDur = () => 60 / TRACKS[ti].bpm / 2;          // one eighth note
 const loopLen = () => TRACKS[ti].mel.length * stepDur();
 
 function tone(freq, at, dur, type, vol) {
-  if (!ac) return;
+  if (!ac || !master) return;
   const o = ac.createOscillator();
   const g = ac.createGain();
   o.type = type;
