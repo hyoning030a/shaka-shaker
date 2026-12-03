@@ -11,7 +11,27 @@
 <body>
 <iframe class="frame" id="f"></iframe>
 <script>
-  document.getElementById('f').src = './index.html?preview=' + Date.now();
+  var f = document.getElementById('f');
+  window.__errs = [];
+  var hooked = false;
+  function bust() { f.src = './index.html?preview=' + Date.now() + Math.random(); }
+  f.addEventListener('load', function () {
+    if (!hooked) {
+      hooked = true;
+      try {
+        f.contentWindow.addEventListener('error', function (e) {
+          window.__errs.push('error: ' + (e.message || e.type));
+        });
+        f.contentWindow.addEventListener('unhandledrejection', function (e) {
+          window.__errs.push('rejection: ' + e.reason);
+        });
+      } catch (err) {
+        window.__errs.push('hook failed: ' + err.message);
+      }
+      bust();   /* reload with the hooks already in place */
+    }
+  });
+  bust();
 </script>
 </body>
 </html>
