@@ -131,14 +131,16 @@ button{font:inherit;color:inherit}
   margin-top:7px;
 }
 
-/* ---------- DORAN window ---------- */
+/* ---------- DPLUS KIA window ---------- */
 .portrait{
-  width:104px;height:104px;margin:2px auto 8px;
+  width:104px;height:104px;margin:2px auto 8px;padding:0;
   background:var(--soft);
   border:2px solid var(--white);
   box-shadow:0 0 0 2px var(--mid);
-  display:grid;place-items:center;
+  display:grid;place-items:center;cursor:pointer;touch-action:manipulation;
 }
+.portrait:hover{background:var(--white)}
+.portrait:active{transform:translate(1px,1px)}
 .portrait img{height:86px;width:auto;filter:drop-shadow(0 2px 0 rgba(27,46,51,.10))}
 .portrait img.pop{animation:pop .45s steps(4)}
 @keyframes pop{
@@ -170,11 +172,17 @@ button{font:inherit;color:inherit}
   background-image:radial-gradient(circle at 1px 1px, rgba(237,255,255,.85) 1px, transparent 1.2px);
   background-size:5px 5px;
 }
-.lineup{display:flex;align-items:flex-end;justify-content:space-between;gap:2px;padding:14px 0 0;min-height:88px}
+.lineup{display:flex;align-items:flex-end;justify-content:space-between;gap:2px;padding:14px 0 0;min-height:96px}
 .char{
   position:relative;background:none;border:0;padding:2px 0 0;cursor:pointer;
   touch-action:manipulation;flex:0 1 auto;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
 }
+.char .cname{
+  font-family:var(--px);font-size:5.5px;line-height:1;letter-spacing:0;
+  color:var(--deep);white-space:nowrap;padding:2px 2px 1px;
+}
+.char.on .cname{background:var(--white);color:var(--ink);box-shadow:0 0 0 2px var(--white)}
 .char img{display:block;height:clamp(46px,15vw,68px);width:auto;transition:transform .1s steps(2)}
 .char:hover img{transform:translateY(-2px)}
 .char.hop img{animation:hop .5s steps(4)}
@@ -200,34 +208,54 @@ button{font:inherit;color:inherit}
 @keyframes bubin2{0%{transform:translateY(6px)}100%{transform:none}}
 @keyframes bubin{0%{transform:translate(-50%,6px)}100%{transform:translate(-50%,0)}}
 
-/* ---------- chat ---------- */
+/* ---------- chat / guestbook ---------- */
+.gb-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin:0 0 8px;padding:0 1px;
+}
+.gb-t{font-family:var(--px);font-size:7px;letter-spacing:.5px;color:var(--deep)}
+.gb-count{font-family:var(--kr);font-size:11px;color:#5E9C9B}
 .msgs{
-  display:flex;flex-direction:column;gap:12px;
-  padding:2px 14px 12px;min-height:150px;max-height:min(46vh,290px);
+  display:flex;flex-direction:column;gap:14px;
+  padding:2px 14px 14px 15px;min-height:150px;max-height:min(46vh,300px);
   overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
 }
 .msg{
-  position:relative;max-width:80%;padding:6px 9px;
+  position:relative;max-width:78%;padding:4px 9px 6px;
   font-family:var(--kr);font-size:14px;line-height:1.4;
   border:2px solid var(--ink);word-break:break-word;
 }
 .msg.in{align-self:flex-start;background:var(--mid);border-color:#6BA9A8}
-.msg.out{align-self:flex-end;background:var(--white)}
-.msg.in::before{content:"";position:absolute;left:-9px;bottom:5px;width:8px;height:8px;background:inherit;border-left:2px solid #6BA9A8;border-bottom:2px solid #6BA9A8}
-.msg.in::after{content:"";position:absolute;left:-13px;bottom:1px;width:5px;height:5px;background:inherit;border-left:2px solid #6BA9A8;border-bottom:2px solid #6BA9A8}
-.msg.out::before{content:"";position:absolute;right:-9px;bottom:5px;width:8px;height:8px;background:inherit;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}
-.msg.out::after{content:"";position:absolute;right:-13px;bottom:1px;width:5px;height:5px;background:inherit;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.msg.out{align-self:flex-end;background:var(--white);margin-right:1px}
+/* stepped pixel tails: 7px block + 3px point, 2px ink outline */
+.msg.in::before{content:"";position:absolute;left:-7px;bottom:-2px;width:7px;height:7px;background:var(--mid);border-left:2px solid #6BA9A8;border-bottom:2px solid #6BA9A8}
+.msg.in::after{content:"";position:absolute;left:-10px;bottom:-5px;width:3px;height:3px;background:var(--mid);border-left:2px solid #6BA9A8;border-bottom:2px solid #6BA9A8}
+.msg.out::before{content:"";position:absolute;right:-7px;bottom:-2px;width:7px;height:7px;background:var(--white);border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.msg.out::after{content:"";position:absolute;right:-10px;bottom:-5px;width:3px;height:3px;background:var(--white);border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.msg .who{display:flex;align-items:baseline;gap:6px;margin:0 0 1px;font-size:10px;line-height:1.3;letter-spacing:.2px}
+.msg .who .nm{font-weight:700;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.msg .who .at{font-family:var(--px);font-size:5.5px;opacity:.7;flex:none}
+.msg.in .who{color:#3F7C7B}
+.msg.out .who{color:#6EA5A4}
+.msg .txt{margin:0;white-space:pre-wrap}
 .msg.new{animation:msgin .28s steps(3)}
 @keyframes msgin{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
 
 .chat-form{
-  display:flex;align-items:center;gap:6px;margin-top:2px;
+  display:flex;flex-direction:column;gap:5px;margin-top:4px;
   background:var(--soft);border:2px solid var(--white);
   box-shadow:inset 0 0 0 1px var(--mid);
-  padding:4px 6px;
+  padding:5px 6px 6px;
 }
+.chat-form .gb-name{
+  border:0;border-bottom:2px dotted var(--mid);background:transparent;
+  font-family:var(--kr);font-size:16px;line-height:1.2;color:var(--ink);
+  padding:2px 2px 4px;
+}
+.chat-form .gb-name:focus{outline:none;border-bottom-color:var(--deep)}
+.gb-row{display:flex;align-items:center;gap:6px}
 .chat-form .plus{font-family:var(--px);font-size:12px;color:var(--deep);padding:0 2px}
-.chat-form input{
+.chat-form input.gb-text{
   flex:1;min-width:0;border:0;background:transparent;
   font-family:var(--kr);font-size:16px;line-height:1.3;color:var(--ink);
   padding:7px 2px;
@@ -282,6 +310,22 @@ button{font:inherit;color:inherit}
 .ico.play[aria-pressed="true"] img{display:none}
 .ico.play[aria-pressed="true"] .pauseglyph{display:block}
 .ico.off{opacity:.45}
+
+/* repeat (rightmost) */
+.ico.rep{position:relative}
+.ico.rep .repglyph{display:block;color:var(--deep)}
+.ico.rep[aria-pressed="true"]{
+  background:var(--soft);border-color:var(--ink);
+  box-shadow:inset 0 0 0 1px var(--white);
+}
+.ico.rep[aria-pressed="false"]{opacity:.4}
+.ico.rep[aria-pressed="false"] .repglyph{color:#6EA5A4}
+.rep1{
+  display:none;position:absolute;right:0;bottom:-1px;
+  font-family:var(--px);font-size:6px;line-height:1;letter-spacing:0;
+  padding:1px 2px;background:var(--title);color:var(--white);border:1px solid var(--ink);
+}
+.ico.rep[data-mode="2"] .rep1{display:block}
 
 /* ---------- gallery ---------- */
 .xbtn{
@@ -395,6 +439,37 @@ button{font:inherit;color:inherit}
 }
 
 .foot .heart{display:inline-block;vertical-align:-1px;margin:0 1px}
+
+/* ---------- player profile card ---------- */
+.modal{
+  position:fixed;inset:0;z-index:120;display:grid;place-items:center;
+  padding:18px;background:rgba(27,46,51,.42);
+  opacity:0;transition:opacity .12s steps(2);
+}
+.modal[hidden]{display:none}
+.modal.on{opacity:1}
+.pmodal{
+  width:min(340px,100%);
+  background:var(--body);border:3px solid var(--ink);padding:9px;
+  box-shadow:inset 0 0 0 3px var(--white),inset 0 0 0 6px var(--mid),7px 7px 0 rgba(27,46,51,.28);
+  transform:translateY(8px);transition:transform .14s steps(3);
+}
+.modal.on .pmodal{transform:none}
+.pcard{padding:12px 10px 10px}
+.pcard-top{display:flex;align-items:center;gap:12px}
+.pava{
+  flex:none;width:88px;height:92px;display:grid;place-items:center;
+  background:var(--soft);border:2px solid var(--white);box-shadow:0 0 0 2px var(--mid);
+}
+.pava img{height:76px;width:auto}
+.pcard-nick{font-family:var(--px);font-size:10px;line-height:1.5;margin:0 0 6px;letter-spacing:.3px}
+.pcard-pos{margin:0;font-size:13px;color:var(--deep)}
+.prows{margin:11px 0 0;padding:0;display:flex;flex-direction:column}
+.prow{display:flex;align-items:baseline;gap:10px;padding:5px 2px;border-top:2px solid var(--mid)}
+.prow:first-child{border-top-width:2px}
+.prow dt{flex:none;width:54px;font-family:var(--px);font-size:7px;letter-spacing:.3px;color:var(--deep)}
+.prow dd{margin:0;flex:1;min-width:0;font-size:14px;line-height:1.35;word-break:keep-all}
+.pcard-foot{margin:10px 0 0;text-align:center;font-family:var(--px);font-size:6px;line-height:1.6;letter-spacing:.2px;color:var(--deep)}
 
 /* ---------- desktop decoration ---------- */
 .deco{display:none}
