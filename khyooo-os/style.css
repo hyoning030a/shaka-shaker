@@ -430,10 +430,14 @@ button{font:inherit;color:inherit}
   .win{position:absolute;width:var(--w);left:var(--x);top:var(--y);margin:0}
   #win-doran{--x:38px;--y:96px;--w:300px}
   #win-chat{--x:374px;--y:56px;--w:380px}
-  #win-lineup{--x:38px;--y:404px;--w:660px}
+  #win-lineup{--x:38px;--y:442px;--w:300px}
   #win-music{--x:374px;--y:604px;--w:560px}
   #win-gallery{--x:250px;--y:60px;--w:580px;z-index:30}
   #win-gallery[hidden]{display:none}
+
+  #win-lineup .lineup{padding-top:8px;min-height:0;gap:0}
+  #win-lineup .char img{height:52px}
+  #win-lineup .char .cname{font-size:5px}
 
   .msgs{max-height:238px;min-height:196px}
   .char img{height:66px}
@@ -479,7 +483,7 @@ button{font:inherit;color:inherit}
 .prows{margin:11px 0 0;padding:0;display:flex;flex-direction:column}
 .prow{display:flex;align-items:baseline;gap:10px;padding:5px 2px;border-top:2px solid var(--mid)}
 .prow:first-child{border-top-width:2px}
-.prow dt{flex:none;width:54px;font-family:var(--px);font-size:7px;letter-spacing:.3px;color:var(--deep)}
+.prow dt{flex:none;width:58px;font-family:var(--px);font-size:7.5px;letter-spacing:.2px;color:var(--deep)}
 .prow dd{margin:0;flex:1;min-width:0;font-size:14px;line-height:1.35;word-break:keep-all}
 .pcard-foot{margin:10px 0 0;text-align:center;font-family:var(--px);font-size:6px;line-height:1.6;letter-spacing:.2px;color:var(--deep)}
 
