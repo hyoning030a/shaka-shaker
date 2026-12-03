@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>@K.hyooo_ · MINT RETRO OS</title>
+<meta name="description" content="@K.hyooo_ 의 민트 레트로 픽셀 OS — 다람쥐 DORAN과 친구들이 사는 작은 화면.">
+<meta name="theme-color" content="#E2FFFD">
+<meta property="og:title" content="@K.hyooo_ · MINT RETRO OS">
+<meta property="og:description" content="민트색 픽셀 OS. START를 눌러 봐.">
+<meta property="og:image" content="assets/art.jpg">
+<link rel="icon" href="assets/folder.png">
+<link rel="preload" href="fonts/PressStart2P.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Galmuri11.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <span class="sp sp1"></span><span class="sp sp2"></span><span class="sp sp3"></span>
+  <span class="sp sp4"></span><span class="sp sp5"></span><span class="sp sp6"></span>
+  <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+  <span class="dot d4"></span><span class="dot d5"></span>
+</div>
+
+<main class="stage" id="stage">
+
+  <header class="brand">
+    <div class="brand-txt">
+      <h1>@K.hyooo_</h1>
+      <p>DPLUS KIM · MINT OS 1.0</p>
+    </div>
+    <img class="dk" src="assets/dk.png" alt="DK" width="90" height="52">
+  </header>
+
+  <div class="deskicons">
+    <button class="dicon" id="open-folder" type="button">
+      <img src="assets/folder.png" alt="" width="98" height="66">
+      <span>@k.hyooo_</span>
+    </button>
+  </div>
+
+  <!-- ===== DORAN START ===== -->
+  <section class="win" id="win-doran" data-name="* DORAN *">
+    <div class="tb">
+      <span class="tb-t">* DORAN *</span>
+      <span class="dots" aria-hidden="true"><i class="g"></i><i class="y"></i><i class="r"></i></span>
+    </div>
+    <div class="wbody">
+      <div class="portrait">
+        <img id="portrait" src="assets/doran_big.png" alt="DORAN" width="85" height="95">
+      </div>
+      <p class="big">★ DORAN ★</p>
+      <button class="btn start" id="start-btn" type="button">START</button>
+      <p class="cheer" id="cheer" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- ===== LINEUP ===== -->
+  <section class="win" id="win-lineup" data-name="FRIENDS">
+    <div class="tb">
+      <span class="tb-t">FRIENDS</span>
+      <span class="dots" aria-hidden="true"><i class="g"></i><i class="y"></i><i class="r"></i></span>
+    </div>
+    <div class="wbody">
+      <div class="lineup" id="lineup">
+        <button class="char" type="button" data-i="0" aria-label="다람쥐 캐릭터"><img src="assets/char_doran.png" alt="DORAN" width="92" height="95"></button>
+        <button class="char" type="button" data-i="1" aria-label="라일락 캐릭터"><img src="assets/char_lilac.png" alt="LILAC" width="88" height="89"></button>
+        <button class="char" type="button" data-i="2" aria-label="고양이 캐릭터"><img src="assets/char_kitty.png" alt="KITTY" width="93" height="98"></button>
+        <button class="char" type="button" data-i="3" aria-label="곰 캐릭터"><img src="assets/char_mocha.png" alt="MOCHA" width="97" height="89"></button>
+        <button class="char" type="button" data-i="4" aria-label="판다 캐릭터"><img src="assets/char_panda.png" alt="PANDA" width="83" height="92"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CHAT ===== -->
+  <section class="win" id="win-chat" data-name="CHAT">
+    <div class="tb">
+      <span class="tb-t">CHAT</span>
+      <span class="dots" aria-hidden="true"><i class="g"></i><i class="y"></i><i class="r"></i></span>
+    </div>
+    <div class="wbody">
+      <div class="chat">
+        <div class="msgs" id="msgs" role="log" aria-live="polite"></div>
+        <form class="chat-form" id="chat-form" autocomplete="off">
+          <span class="plus" aria-hidden="true">+</span>
+          <input id="chat-input" type="text" maxlength="80" placeholder="메시지를 남겨 봐"
+                 aria-label="채팅 메시지" enterkeyhint="send">
+          <button class="send" type="submit" aria-label="보내기">
+            <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" shape-rendering="crispEdges">
+              <path fill="currentColor" d="M5 1h2v2h2v2h2v2h-2v2H7v2H5v-2H3V5H1V3h2V1h2z" transform="rotate(0)"/>
+              <rect x="5" y="3" width="2" height="9" fill="currentColor"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MUSIC ===== -->
+  <section class="win" id="win-music" data-name="MUSIC">
+    <div class="tb">
+      <span class="tb-t">MUSIC</span>
+      <span class="dots" aria-hidden="true"><i class="g"></i><i class="y"></i><i class="r"></i></span>
+    </div>
+    <div class="wbody">
+      <div class="player">
+        <div class="row-top">
+          <button class="note" id="note-btn" type="button" aria-label="음악 켜기">
+            <img src="assets/icon_note.png" alt="" width="38" height="38">
+          </button>
+          <div class="track">
+            <div class="pbar"><i id="pfill"></i></div>
+            <p class="tname"><span id="tname">MINT DREAM</span><span class="tnum" id="tnum">01/03</span></p>
+          </div>
+        </div>
+        <div class="row-ctrl">
+          <button class="ico" id="btn-shuffle" type="button" aria-label="셔플">
+            <img src="assets/icon_shuffle.png" alt="" width="26" height="23">
+          </button>
+          <button class="ico" id="btn-prev" type="button" aria-label="이전 곡">
+            <img src="assets/icon_prev.png" alt="" width="17" height="17">
+          </button>
+          <button class="ico play" id="btn-play" type="button" aria-label="재생" aria-pressed="false">
+            <img src="assets/icon_center.png" alt="" width="23" height="23" id="play-img">
+            <svg class="pauseglyph" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" shape-rendering="crispEdges">
+              <rect x="2" y="1" width="3" height="10" fill="#EDFFFF"/>
+              <rect x="7" y="1" width="3" height="10" fill="#EDFFFF"/>
+            </svg>
+          </button>
+          <button class="ico" id="btn-next" type="button" aria-label="다음 곡">
+            <img src="assets/icon_next.png" alt="" width="17" height="17">
+          </button>
+          <button class="ico" id="btn-vol" type="button" aria-label="볼륨" aria-pressed="true">
+            <img src="assets/icon_vol.png" alt="" width="26" height="23">
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY ===== -->
+  <section class="win" id="win-gallery" data-name="@k.hyooo_" hidden>
+    <div class="tb">
+      <span class="tb-t">@k.hyooo_</span>
+      <span class="dots" aria-hidden="true"><i class="g"></i><i class="y"></i><i class="r"></i></span>
+      <button class="xbtn" id="close-gallery" type="button" aria-label="닫기">×</button>
+    </div>
+    <div class="wbody">
+      <figure class="gframe">
+        <img src="assets/art.jpg" alt="@k.hyooo_ 가 직접 그린 민트색 픽셀 오리지널 아트 — 창문, 다섯 캐릭터, START 버튼과 음악 플레이어" width="800" height="645">
+      </figure>
+      <figcaption>
+        <p class="cap">효은님이 직접 그린 오리지널 픽셀 아트</p>
+        <p class="meta">IMG_0838 · 800×645 · @K.hyooo_ · DPLUS KIM</p>
+      </figcaption>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>made with ♥ for @K.hyooo_</span>
+    <span>click · tap · drag</span>
+  </footer>
+</main>
+
+<div class="taskbar">
+  <button class="tb-start" id="tb-start" type="button" aria-haspopup="true" aria-expanded="false">
+    <span class="star">★</span> DORAN
+  </button>
+  <button class="tb-now" id="tb-now" type="button" aria-label="음악 재생/정지">
+    <span class="eq" id="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span id="tb-name">MINT DREAM</span>
+  </button>
+  <span class="tb-clock" id="clock">--:--</span>
+</div>
+
+<nav class="startmenu" id="startmenu" hidden aria-label="시작 메뉴">
+  <p class="sm-t">★ START MENU</p>
+  <button data-win="win-doran" type="button">* DORAN *</button>
+  <button data-win="win-lineup" type="button">FRIENDS</button>
+  <button data-win="win-chat" type="button">CHAT</button>
+  <button data-win="win-music" type="button">MUSIC</button>
+  <button data-win="win-gallery" type="button">@k.hyooo_</button>
+  <button id="sm-reset" type="button" class="sm-reset">대화 지우기</button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>
