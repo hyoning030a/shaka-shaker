@@ -221,7 +221,7 @@ button{font:inherit;color:inherit}
   overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
 }
 .msg{
-  position:relative;max-width:78%;padding:4px 9px 6px;
+  position:relative;max-width:78%;padding:5px 9px 6px;
   font-family:var(--kr);font-size:14px;line-height:1.4;
   border:2px solid var(--ink);word-break:keep-all;overflow-wrap:anywhere;
 }
@@ -244,7 +244,7 @@ button{font:inherit;color:inherit}
     4px 4px 0 0 var(--ink), 6px 4px 0 0 var(--ink),
     6px 6px 0 0 var(--ink);
 }
-.msg .who{display:flex;align-items:baseline;gap:8px;margin:0 0 1px;font-size:10px;line-height:1.3;letter-spacing:.2px}
+.msg .who{display:flex;align-items:baseline;gap:8px;margin:0 0 2px;font-size:9.5px;line-height:1.25;letter-spacing:.2px;white-space:nowrap}
 .msg .who .nm{font-weight:700;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .msg .who .at{font-family:var(--px);font-size:5.5px;opacity:.7;flex:none}
 .msg.in .who{color:#3F7C7B}

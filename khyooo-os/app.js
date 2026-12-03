@@ -377,8 +377,8 @@ const NAME_KEY = 'khyooo-guestbook-name';
 const OLD_KEY = 'khyooo-chat-v1';
 const SEED = [
   { n: 'DK', t: 'DKSSD', ts: null, me: false },
-  { n: 'K.hyooo_', t: 'HI!', ts: null, me: true },
-  { n: 'K.hyooo_', t: 'FIGHTING', ts: null, me: true },
+  { n: '', t: 'HI!', ts: null, me: true },
+  { n: '', t: 'FIGHTING', ts: null, me: true },
 ];
 const msgsBox = $('#msgs');
 const form = $('#chat-form');
