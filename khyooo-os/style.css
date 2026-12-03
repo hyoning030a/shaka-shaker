@@ -199,8 +199,8 @@ button{font:inherit;color:inherit}
 /* ---------- chat ---------- */
 .msgs{
   display:flex;flex-direction:column;gap:12px;
-  padding:2px 2px 12px;min-height:150px;max-height:min(46vh,290px);
-  overflow-y:auto;overscroll-behavior:contain;
+  padding:2px 14px 12px;min-height:150px;max-height:min(46vh,290px);
+  overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
 }
 .msg{
   position:relative;max-width:80%;padding:6px 9px;
@@ -209,10 +209,10 @@ button{font:inherit;color:inherit}
 }
 .msg.in{align-self:flex-start;background:var(--mid);border-color:#6BA9A8}
 .msg.out{align-self:flex-end;background:var(--white)}
-.msg.in::before{content:"";position:absolute;left:-10px;bottom:5px;width:8px;height:8px;background:inherit;border-left:2px solid #6BA9A8;border-bottom:2px solid #6BA9A8}
-.msg.in::after{content:"";position:absolute;left:-15px;bottom:1px;width:5px;height:5px;background:inherit;border-left:2px solid #6BA9A8;border-bottom:2px solid #6BA9A8}
-.msg.out::before{content:"";position:absolute;right:-10px;bottom:5px;width:8px;height:8px;background:inherit;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}
-.msg.out::after{content:"";position:absolute;right:-15px;bottom:1px;width:5px;height:5px;background:inherit;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.msg.in::before{content:"";position:absolute;left:-9px;bottom:5px;width:8px;height:8px;background:inherit;border-left:2px solid #6BA9A8;border-bottom:2px solid #6BA9A8}
+.msg.in::after{content:"";position:absolute;left:-13px;bottom:1px;width:5px;height:5px;background:inherit;border-left:2px solid #6BA9A8;border-bottom:2px solid #6BA9A8}
+.msg.out::before{content:"";position:absolute;right:-9px;bottom:5px;width:8px;height:8px;background:inherit;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.msg.out::after{content:"";position:absolute;right:-13px;bottom:1px;width:5px;height:5px;background:inherit;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}
 .msg.new{animation:msgin .28s steps(3)}
 @keyframes msgin{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
 

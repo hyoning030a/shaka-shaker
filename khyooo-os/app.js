@@ -72,8 +72,8 @@ $$('.win').forEach((w) => {
     const dy = (e.clientY - drag.sy) / scale;
     let left = drag.left + dx;
     let top = drag.top + dy;
-    left = Math.max(-60, Math.min(1080 - 120, left));
-    top = Math.max(-20, Math.min(800 - 60, top));
+    left = Math.max(140 - drag.w, Math.min(1080 - 140, left));
+    top = Math.max(-10, Math.min(800 - 90, top));
     w.style.left = left + 'px';
     w.style.top = top + 'px';
   });
