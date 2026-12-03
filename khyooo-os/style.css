@@ -247,8 +247,8 @@ button{font:inherit;color:inherit}
 .msg .who{display:flex;align-items:baseline;gap:8px;margin:0 0 2px;font-size:11px;line-height:1.4;letter-spacing:.2px;white-space:nowrap}
 .msg .who .nm{font-weight:700;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .msg .who .at{font-family:var(--px);font-size:6px;opacity:.65;flex:none}
-.msg.in .who{color:#3F7C7B}
-.msg.out .who{color:#6EA5A4}
+.msg.in .who{color:#356F6E}
+.msg.out .who{color:#3F7C7B}
 .msg .txt{margin:0;white-space:pre-wrap}
 .msg.new{animation:msgin .28s steps(3)}
 @keyframes msgin{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
