@@ -221,7 +221,7 @@ button{font:inherit;color:inherit}
   overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
 }
 .msg{
-  position:relative;max-width:78%;padding:5px 9px 6px;
+  position:relative;max-width:78%;padding:7px 9px 7px;
   font-family:var(--kr);font-size:14px;line-height:1.4;
   border:2px solid var(--ink);word-break:keep-all;overflow-wrap:anywhere;
 }
