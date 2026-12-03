@@ -179,10 +179,11 @@ button{font:inherit;color:inherit}
   display:flex;flex-direction:column;align-items:center;gap:4px;
 }
 .char .cname{
-  font-family:var(--px);font-size:5.5px;line-height:1;letter-spacing:0;
-  color:var(--deep);white-space:nowrap;padding:2px 2px 1px;
+  font-family:var(--px);font-size:5px;line-height:1;letter-spacing:0;
+  color:var(--deep);white-space:nowrap;padding:2px 3px 1px;
+  background:var(--white);box-shadow:0 0 0 1px var(--mid);
 }
-.char.on .cname{background:var(--white);color:var(--ink);box-shadow:0 0 0 2px var(--white)}
+.char.on .cname{background:var(--title);color:var(--white);box-shadow:0 0 0 1px var(--ink)}
 .char img{display:block;height:clamp(46px,15vw,68px);width:auto;transition:transform .1s steps(2)}
 .char:hover img{transform:translateY(-2px)}
 .char.hop img{animation:hop .5s steps(4)}
@@ -437,7 +438,7 @@ button{font:inherit;color:inherit}
 
   #win-lineup .lineup{padding-top:8px;min-height:0;gap:0}
   #win-lineup .char img{height:52px}
-  #win-lineup .char .cname{font-size:5px}
+  #win-lineup .char .cname{font-size:4.5px}
 
   .msgs{max-height:238px;min-height:196px}
   .char img{height:66px}
