@@ -212,7 +212,7 @@ charBtns.forEach((btn) => {
     void bub.offsetWidth;
     bub.classList.add('on');
     clearTimeout(btn._bubT);
-    btn._bubT = setTimeout(() => bub.classList.remove('on'), 1300);
+    btn._bubT = setTimeout(() => bub.classList.remove('on'), 1800);
 
     blip(660 + i * 90, 0.07, 'square', 0.1);
     setTimeout(() => blip(990 + i * 90, 0.06, 'square', 0.07), 70);
