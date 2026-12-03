@@ -148,10 +148,19 @@ function swapAudio() {
   if (now - lastSwap < 800) return;
   lastSwap = now;
   const wasPlaying = playing;
+  /* remember where the music was before the old context goes away */
+  if (wasPlaying && ac) {
+    try { pos = Math.max(0, Math.min(loopLen() - 0.001, ac.currentTime - passStart)); } catch (_) {}
+  }
+  playing = false;
+  clearTimeout(timer);
+  timer = null;
+  cancelAnimationFrame(rafId);
+  rafId = null;
   dropAudio();
   if (!buildAudio()) return;
   askAudio();
-  if (wasPlaying) kickMusic();
+  if (wasPlaying) playMusic();   /* a fresh context has a fresh clock: start over from pos */
 }
 
 function watchAudio() {
