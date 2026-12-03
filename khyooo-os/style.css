@@ -227,11 +227,23 @@ button{font:inherit;color:inherit}
 }
 .msg.in{align-self:flex-start;background:var(--mid);border-color:#6BA9A8}
 .msg.out{align-self:flex-end;background:var(--white);margin-right:1px}
-/* stepped pixel tails: 7px block + 3px point, 2px ink outline */
-.msg.in::before{content:"";position:absolute;left:-7px;bottom:-2px;width:7px;height:7px;background:var(--mid);border-left:2px solid #6BA9A8;border-bottom:2px solid #6BA9A8}
-.msg.in::after{content:"";position:absolute;left:-10px;bottom:-5px;width:3px;height:3px;background:var(--mid);border-left:2px solid #6BA9A8;border-bottom:2px solid #6BA9A8}
-.msg.out::before{content:"";position:absolute;right:-7px;bottom:-2px;width:7px;height:7px;background:var(--white);border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}
-.msg.out::after{content:"";position:absolute;right:-10px;bottom:-5px;width:3px;height:3px;background:var(--white);border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+/* pointed pixel tails: a 2px-block stepped wedge hanging off the corner */
+.msg.in::before{
+  content:"";position:absolute;left:-2px;bottom:-2px;width:2px;height:2px;background:#6BA9A8;
+  box-shadow:
+    0 0 0 0 #6BA9A8, -2px 0 0 0 #6BA9A8, -4px 0 0 0 #6BA9A8, -6px 0 0 0 #6BA9A8,
+    -2px 2px 0 0 #6BA9A8, -4px 2px 0 0 #6BA9A8, -6px 2px 0 0 #6BA9A8,
+    -4px 4px 0 0 #6BA9A8, -6px 4px 0 0 #6BA9A8,
+    -6px 6px 0 0 #6BA9A8;
+}
+.msg.out::before{
+  content:"";position:absolute;right:-2px;bottom:-2px;width:2px;height:2px;background:var(--ink);
+  box-shadow:
+    0 0 0 0 var(--ink), 2px 0 0 0 var(--ink), 4px 0 0 0 var(--ink), 6px 0 0 0 var(--ink),
+    2px 2px 0 0 var(--ink), 4px 2px 0 0 var(--ink), 6px 2px 0 0 var(--ink),
+    4px 4px 0 0 var(--ink), 6px 4px 0 0 var(--ink),
+    6px 6px 0 0 var(--ink);
+}
 .msg .who{display:flex;align-items:baseline;gap:6px;margin:0 0 1px;font-size:10px;line-height:1.3;letter-spacing:.2px}
 .msg .who .nm{font-weight:700;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .msg .who .at{font-family:var(--px);font-size:5.5px;opacity:.7;flex:none}
